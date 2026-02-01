@@ -1,0 +1,101 @@
+﻿<!-- Views/Shared/_Layout.cshtml -->
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - وبلاگ دلنوشته‌های روزانه</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&family=Lalezar&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="~/css/style.css">
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    <!-- هدر سایت -->
+    <header class="header">
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+            <div class="container">
+                <a class="navbar-brand logo" href="/">
+                    <i class="fas fa-pen-nib"></i>
+                    دلنوشته‌ها
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "")" href="/">
+                                <i class="fas fa-home"></i> خانه
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Posts">
+                                <i class="fas fa-feather-alt"></i> نوشته‌ها
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Gallery">
+                                <i class="fas fa-images"></i> گالری
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/About">
+                                <i class="fas fa-user"></i> درباره من
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Contact">
+                                <i class="fas fa-envelope"></i> تماس
+                            </a>
+                        </li>
+                    </ul>
+                    <form class="d-flex search-form" method="get" action="/Search">
+                        <input class="form-control" type="search" name="query" placeholder="جستجوی نوشته...">
+                        <button class="btn btn-outline-light" type="submit">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+
+        <!-- هیرو بخش (فقط برای صفحه اصلی) -->
+        @if (ViewContext.RouteData.Values["action"]?.ToString() == "Index")
+        {
+            <partial name="_HeroSection" />
+        }
+    </header>
+
+    <!-- محتوای اصلی -->
+    <main>
+        @RenderBody()
+    </main>
+
+    <!-- فوتر -->
+    <partial name="_Footer" />
+
+    <!-- دکمه بازگشت به بالا -->
+    <button id="backToTop" class="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JS -->
+    <script src="~/js/site.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

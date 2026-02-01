@@ -1,0 +1,89 @@
+﻿<!-- Views/Shared/_Footer.cshtml -->
+<footer class="footer">
+    <div class="footer-top py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="footer-widget">
+                        <h4 class="footer-title">
+                            <i class="fas fa-pen-nib"></i> دلنوشته‌ها
+                        </h4>
+                        <p class="footer-text">این وبلاگ فضایی برای به اشتراک گذاشتن افکار، احساسات و خاطرات روزانه من است. امیدوارم نوشته‌های من برای شما نیز الهام‌بخش و جذاب باشد.</p>
+                        <div class="social-links">
+                            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <div class="footer-widget">
+                        <h4 class="footer-title">لینک‌های سریع</h4>
+                        <ul class="footer-links">
+                            <li><a href="/"><i class="fas fa-chevron-left"></i> خانه</a></li>
+                            <li><a href="/Posts"><i class="fas fa-chevron-left"></i> نوشته‌ها</a></li>
+                            <li><a href="/Gallery"><i class="fas fa-chevron-left"></i> گالری</a></li>
+                            <li><a href="/About"><i class="fas fa-chevron-left"></i> درباره من</a></li>
+                            <li><a href="/Contact"><i class="fas fa-chevron-left"></i> تماس</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="footer-widget">
+                        <h4 class="footer-title">دسته‌بندی‌ها</h4>
+                        <ul class="footer-links">
+                            @foreach (var category in await CategoryService.GetAllCategoriesAsync())
+                            {
+                                <li>
+                                    <a href="/Category/@category.Id">
+                                        <i class="fas fa-chevron-left"></i> @category.Name
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="footer-widget">
+                        <h4 class="footer-title">تماس با من</h4>
+                        <ul class="footer-contact">
+                            <li>
+                                <i class="fas fa-envelope"></i>
+                                <span>momad.blog@example.com</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-phone"></i>
+                                <span>+۹۸ ۹۱۳ ۳۷۲ ۶۱۲۲</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>تهران، ایران</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom py-3">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="copyright">© کلیه حقوق محفوظ است | طراحی شده با <i class="fas fa-heart"></i> توسط Momad</p>
+                </div>
+                <div class="col-md-6">
+                    <div class="footer-bottom-links text-md-end">
+                        <a href="/Privacy">حریم خصوصی</a> |
+                        <a href="/Terms">قوانین</a> |
+                        <a href="/FAQ">سوالات متداول</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
